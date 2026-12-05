@@ -55,6 +55,9 @@ jobs:
     - name: Docker Setup Buildx
       uses: docker/setup-buildx-action@v3
 
+    - name: Clean docker
+      run: sudo docker system prune -af --volumes
+
     - name: Build and push image Aliyun
       run: |
         docker login -u $ALIYUN_REGISTRY_USER -p $ALIYUN_REGISTRY_PASSWORD $ALIYUN_REGISTRY
@@ -149,6 +152,7 @@ jobs:
             echo "=============================================================================="
             docker rmi $image
             docker rmi $new_image
+            docker system prune -f > /dev/null 2>&1
             echo "磁盘空间清理完毕"
             echo "=============================================================================="
             df -hT
