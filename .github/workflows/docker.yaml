@@ -55,6 +55,18 @@ jobs:
     - name: Docker Setup Buildx
       uses: docker/setup-buildx-action@v3
 
+
+    - name: Point docker to build space
+      run: |
+        sudo mkdir -p /home/runner/work/docker/docker/docker-data
+        sudo tee /etc/docker/daemon.json <<'EOF'
+        {
+          "data-root": "/home/runner/work/docker/docker/docker-data"
+        }
+        EOF
+        sudo service docker restart
+      
+
     - name: Clean docker
       run: |
         sudo service docker stop
