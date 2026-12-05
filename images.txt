@@ -1,14 +1,14 @@
 #nginx
 #支持私库
 # calciumion/new-api:v1.0.0-rc.6
-eceasy/cli-proxy-api:v7.1.19
+# eceasy/cli-proxy-api:v7.1.19
 #snowdreamtech/frps:0.62.1
 #snowdreamtech/frpc:0.62.1
 
 #quay.nju.edu.cn/ascend/vllm-ascend:DeepSeekV4-flash-0731
 #vllm/vllm-openai:glm53-flash
 #vllm/vllm-openai:qwen38-flash-next
-#vllm/vllm-openai:qwen4
+vllm/vllm-openai:qwen4
 #vllm/vllm-openai:nightly
 
 
