@@ -39,8 +39,8 @@ jobs:
         # remove-codeql: 'true'
         # build-mount-path: '/var/lib/docker/'
 
-    - name: Restart docker
-      run: sudo service docker restart
+    #- name: Restart docker
+      #run: sudo service docker restart
 
     - name: Free up disk space complete
       run: |
@@ -52,26 +52,35 @@ jobs:
     - name: Checkout Code
       uses: actions/checkout@v4
 
+    
+
+
+    #- name: Point docker to build space
+     # run: |
+      #  sudo mkdir -p /home/runner/work/docker/docker/docker-data
+       # sudo tee /etc/docker/daemon.json <<'EOF'
+       # {
+       #   "data-root": "/home/runner/work/docker/docker/docker-data"
+       # }
+      #  EOF
+       # sudo service docker restart
+
+    - name: Configure docker data-root
+      run: |
+        sudo mkdir -p /home/runner/work/docker/docker/docker-data
+        echo '{"data-root": "/home/runner/work/docker/docker/docker-data"}' | sudo tee /etc/docker/daemon.json
+        sudo systemctl stop docker.socket
+        sudo systemctl stop docker.service
+        sudo systemctl start docker.service
+        docker info | grep "Docker Root Dir"
     - name: Docker Setup Buildx
       uses: docker/setup-buildx-action@v3
 
-
-    - name: Point docker to build space
-      run: |
-        sudo mkdir -p /home/runner/work/docker/docker/docker-data
-        sudo tee /etc/docker/daemon.json <<'EOF'
-        {
-          "data-root": "/home/runner/work/docker/docker/docker-data"
-        }
-        EOF
-        sudo service docker restart
-      
-
-    - name: Clean docker
-      run: |
-        sudo service docker stop
-        sudo rm -rf /var/lib/docker/*
-        sudo service docker start
+    #- name: Clean docker
+      #run: |
+       # sudo service docker stop
+        #sudo rm -rf /var/lib/docker/*
+        #sudo service docker start
 
     - name: Build and push image Aliyun
       run: |
